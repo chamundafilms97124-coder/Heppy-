@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>હેપ્પી ન્યૂ યર — શુભકામનાઓ ✨</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@500;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Noto Sans Gujarati',sans-serif;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: radial-gradient(circle at top, #ffe57f, #ffd700, #ffae42);
+  background-size:200% 200%;
+  animation:bgmove 10s ease infinite;
+  overflow-x:hidden;
+  overflow-y:auto;
+}
+@keyframes bgmove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+.card{
+  position:relative;
+  text-align:center;
+  background:rgba(0,0,0,0.5);
+  border-radius:20px;
+  padding:40px 25px;
+  color:#fff;
+  width:90%;
+  max-width:820px;
+  box-shadow:0 0 30px rgba(255,215,0,0.6);
+  backdrop-filter:blur(8px);
+  z-index:2;
+  animation:fadeIn 1.5s ease;
+  margin-bottom:80px; /* ad માટે જગ્યા */
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+h1{
+  color:#FFD700;
+  font-size:3rem;
+  text-shadow:0 0 20px #fff,0 0 40px #FFD700;
+  margin-bottom:20px;
+  animation:glow 2s ease-in-out infinite alternate;
+}
+@keyframes glow{
+  from{text-shadow:0 0 10px #FFD700}
+  to{text-shadow:0 0 35px #fff6aa}
+}
+p.lead{
+  font-size:1.3rem;
+  opacity:0.95;
+  margin-bottom:18px;
+}
+img{
+  width:250px;
+  border-radius:12px;
+  margin:10px auto 20px auto;
+  display:block;
+  box-shadow:0 0 30px rgba(255,255,255,0.4);
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+input[type="text"]{
+  padding:12px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.6);
+  background:rgba(255,255,255,0.1);
+  color:#fff;
+  font-size:1rem;
+  width:240px;
+  text-align:center;
+  margin-top:8px;
+}
+input::placeholder{color:#ffd700;opacity:1}
+.controls{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:18px;
+}
+button{
+  padding:10px 18px;
+  font-size:1rem;
+  font-weight:700;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
+button:hover{transform:scale(1.07)}
+button#whatsappShare{
+  background:linear-gradient(45deg,#00c853,#b2ff59);
+  color:#111;
+  box-shadow:0 0 10px rgba(0,200,83,0.7);
+}
+button#facebookShare{
+  background:linear-gradient(45deg,#3b5998,#8b9dc3);
+  color:#fff;
+  box-shadow:0 0 10px rgba(59,89,152,0.7);
+}
+canvas{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  pointer-events:none;
+  z-index:1;
+}
+@media(max-width:600px){
+  h1{font-size:2.2rem}
+  p.lead{font-size:1rem}
+  img{width:200px}
+}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<audio id="fireworksSound" src="https://www.soundjay.com/fireworks-sounds/fireworks-01.mp3" autoplay loop></audio>
+
+<div class="card">
+  <h1>🎆 હેપ્પી ન્યૂ યર 🎇</h1>
+  <p class="lead">તમને અને તમારા પરિવારને નવા વર્ષની હાર્દિક શુભકામનાઓ! 💛</p>
+  <img src="laxmi.gif" alt="Laxmi Mata GIF">
+
+  <input id="senderName" type="text" placeholder="તમારું નામ લખો" value="Chamunda Films" />
+
+  <div class="controls">
+    <button id="whatsappShare">📱 WhatsApp પર શેર કરો</button>
+    <button id="facebookShare">🌐 Facebook પર શેર કરો</button>
+  </div>
+</div>
+
+<!-- 🔽 Fixed Bottom Banner Ad 🔽 -->
+<div id="bottomAd" style="
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.6);
+  border-top: 2px solid gold;
+  padding: 8px 0;
+  z-index: 9999;
+  backdrop-filter: blur(6px);
+">
+  <div id="adBox" style="display:flex; justify-content:center; align-items:center;">
+    <script type="text/javascript">
+      atOptions = {
+        'key' : '5fedc55852e7348642f1e78cabc00e6c',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script type="text/javascript" src="//www.highperformanceformat.com/5fedc55852e7348642f1e78cabc00e6c/invoke.js"></script>
+  </div>
+</div>
+
+<script>
+// ========== Confetti / Fireworks Effect ==========
+const canvas=document.getElementById('confetti');
+const ctx=canvas.getContext('2d');
+let W=canvas.width=window.innerWidth;
+let H=canvas.height=window.innerHeight;
+let particles=[];
+
+function rand(min,max){return Math.random()*(max-min)+min;}
+function Particle(x,y,dx,dy,size,color){
+  this.x=x;this.y=y;this.dx=dx;this.dy=dy;this.size=size;this.color=color;this.rot=rand(0,Math.PI*2);
+}
+Particle.prototype.update=function(){
+  this.x+=this.dx;this.y+=this.dy;this.dy+=0.05;
+  this.rot+=0.1;if(this.y>H+20)this.y=-10;if(this.x>W+20)this.x=-10;
+}
+Particle.prototype.draw=function(){
+  ctx.save();ctx.translate(this.x,this.y);ctx.rotate(this.rot);
+  ctx.fillStyle=this.color;ctx.fillRect(-this.size/2,-this.size/2,this.size,this.size*0.6);ctx.restore();
+}
+function createBurst(count){
+  const colors=['#FFD700','#FF6B6B','#6BF0FF','#9BFF8A','#FF9BE6','#F6A951'];
+  for(let i=0;i<count;i++){
+    const x=rand(0,W),y=rand(-H,0),dx=rand(-2,2),dy=rand(2,5),size=rand(6,12);
+    const color=colors[Math.floor(rand(0,colors.length))];
+    particles.push(new Particle(x,y,dx,dy,size,color));
+  }
+}
+function animate(){
+  ctx.clearRect(0,0,W,H);
+  for(let p of particles){p.update();p.draw();}
+  if(particles.length>400)particles.splice(0,particles.length-300);
+  requestAnimationFrame(animate);
+}
+window.addEventListener('resize',()=>{W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;});
+createBurst(100);animate();setInterval(()=>{createBurst(rand(40,80))},7000);
+
+// ========== Share Buttons ==========
+const nameInput=document.getElementById('senderName');
+const waBtn=document.getElementById('whatsappShare');
+const fbBtn=document.getElementById('facebookShare');
+
+function makeMessage(){
+  const name=nameInput.value.trim();
+  const base="🎆 હેપ્પી ન્યૂ યર 🎇 નવા વર્ષની હાર્દિક શુભકામનાઓ! 💛";
+  return name ? `${base} — ${name} તરફથી` : base;
+}
+
+waBtn.addEventListener('click', ()=>{
+  const text=encodeURIComponent(makeMessage());
+  window.open(`https://wa.me/?text=${text}`,'_blank');
+});
+
+fbBtn.addEventListener('click', async()=>{
+  const msg=makeMessage();
+  try{await navigator.clipboard.writeText(msg);alert('મેસેજ કોપી થયો ✅ હવે Facebook પર પેસ્ટ કરો.');}
+  catch{alert('કોપી ન થયો — manually પેસ્ટ કરો.');}
+  window.open('https://www.facebook.com/','_blank');
+});
+</script>
+</body>
+</html>
